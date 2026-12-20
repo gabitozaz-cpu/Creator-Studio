@@ -541,10 +541,9 @@ const MORE = [
   ['m:times', 'Melhores horários', 'Pelos seus dados', 'clock'], ['m:energy', 'Energia e rotina', 'Dia leve ou cheio', 'energy'], ['m:reminders', 'Lembretes', 'Gravar, publicar…', 'bell'], ['m:mediakit', 'Media kit', 'PDF para marcas', 'mediakit'],
   ['m:cover', 'Cover Studio', 'Capas dos vídeos', 'cover'], ['profile', 'Meu perfil', 'Dados e foto', 'user']
 ];
+CS.MORE = MORE;
 ext.views.more = () => `<div class="kicker">Seu ateliê</div><h1>Mais</h1><div class="hand">todas as suas ferramentas</div>
-  <div class="tiles" style="margin-top:16px">${[0, 1].map((c) => `<div class="tcol">${MORE.map((x, i) => [x, i]).filter(([, i]) => i % 2 === c).map(([[v, l, d, ic], i]) => `<button class="tile t${i % 5} ${Math.floor(i / 2) % 2 ? 'tall' : ''}" data-act="nav" data-v="${v}"><i class="ti">${ICON[ic]}</i><b>${esc(l)}</b><span>${esc(d)}</span></button>`).join('')}</div>`).join('')}</div>
-  <div class="section-title"><h2>Em breve</h2></div>
-  <div class="card"><p class="small muted">Precisam de inteligência artificial e de um backend seguro para a chave: gerador de ganchos e roteiros, Minha Rotina Vira Conteúdo, Trend Radar, Video Doctor, reaproveitamento e análise de criadores. Chegam na próxima etapa.</p></div>`;
+  <div class="tiles" style="margin-top:16px">${[0, 1].map((c) => `<div class="tcol">${MORE.map((x, i) => [x, i]).filter(([, i]) => i % 2 === c).map(([[v, l, d, ic], i]) => `<button class="tile t${i % 5} ${Math.floor(i / 2) % 2 ? 'tall' : ''}" data-act="nav" data-v="${v}"><i class="ti">${ICON[ic]}</i><b>${esc(l)}</b><span>${esc(d)}</span></button>`).join('')}</div>`).join('')}</div>`;
 
 /* ---------- início: alertas e resumo ---------- */
 ext.homeExtra = () => {
