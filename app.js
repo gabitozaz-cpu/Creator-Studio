@@ -44,6 +44,7 @@ const ICON = {
 };
 
 /* ============ Estado ============ */
+const CS = window.CS = { ext: { views: {}, actions: {}, forms: {}, loaders: [] } };
 const S = {
   user: null, profile: null, goals: null,
   cast: [], ideas: [], contents: [],
@@ -120,6 +121,7 @@ async function loadAll() {
     for (const r of [p, g, c, i, ct]) if (r.error) throw r.error;
     S.profile = p.data; S.goals = g.data; S.cast = c.data; S.ideas = i.data; S.contents = ct.data;
     await hydrateUrls();
+    await Promise.all(CS.ext.loaders.map((l) => l()));
   } catch (e) {
     if (isMissingTable(e)) { S.setupMissing = true; return; }
     throw e;
@@ -224,12 +226,12 @@ function render() {
   if (!S.user) return renderAuth();
   if (S.setupMissing) return renderSetup();
   app.className = '';
-  const views = { home: viewHome, planner: viewPlanner, ideas: viewIdeas, cast: viewCast, profile: viewProfile };
+  const views = { home: viewHome, planner: viewPlanner, ideas: viewIdeas, cast: viewCast, profile: viewProfile, ...CS.ext.views };
   app.innerHTML = (views[S.view] || viewHome)() + navHtml();
 }
 function navHtml() {
-  const items = [['home', 'Início', ICON.home], ['planner', 'Planner', ICON.cal], ['ideas', 'Ideias', ICON.idea], ['cast', 'Elenco', ICON.cast], ['profile', 'Perfil', ICON.user]];
-  return `<nav class="nav"><div class="nav-inner">${items.map(([k, l, i]) => `<button class="${S.view === k ? 'on' : ''}" data-act="nav" data-v="${k}">${i}<span>${l}</span></button>`).join('')}</div></nav>`;
+  const items = [['home', 'Início', ICON.home], ['planner', 'Planner', ICON.cal], ['ideas', 'Ideias', ICON.idea], ['cast', 'Elenco', ICON.cast], ['more', 'Mais', ICON.more]];
+  return `<nav class="nav"><div class="nav-inner">${items.map(([k, l, i]) => `<button class="${(S.view === k || (k === 'more' && !['home', 'planner', 'ideas', 'cast'].includes(S.view))) ? 'on' : ''}" data-act="nav" data-v="${k}">${i}<span>${l}</span></button>`).join('')}</div></nav>`;
 }
 
 /* ---- Autenticação ---- */
@@ -329,7 +331,8 @@ function viewHome() {
       <div class="row between"><span>Seguidores<span class="tag-manual">manual</span></span>
         <b>${S.profile?.followers != null ? Number(S.profile.followers).toLocaleString('pt-BR') : '—'}</b></div>
       ${S.profile?.followers == null ? '<p class="muted small" style="margin-top:6px">Informe no Perfil. O app não inventa números.</p>' : ''}
-    </div>`;
+    </div>
+    ${CS.ext.homeExtra ? CS.ext.homeExtra() : ''}`;
 }
 function contentMini(c) {
   return `<div class="item" data-act="edit-content" data-id="${c.id}">
@@ -361,6 +364,7 @@ function plannerDay() {
       <div class="progress" style="margin:10px 0"><i style="width:${p.pct}%"></i></div>
       <div class="muted small">${p.planned} planejados · ${p.recorded} gravados · ${p.published} publicados</div>
     </div>
+    <button class="btn ghost block" style="margin-top:12px" data-act="organize" data-d="${d}">Organizar minha produção</button>
     <div style="margin-top:14px">
     ${p.list.length ? p.list.map((c, i) => planCard(c, i, p.list.length)).join('') :
       `<div class="card empty"><div class="big">Dia livre por enquanto</div><p class="small">Crie um vídeo ou planeje uma ideia salva.</p>
@@ -633,7 +637,7 @@ function contentSheet(c, defaults = {}) {
       <label class="field">Tipo<select class="input" name="kind">${Object.entries(KINDS).map(([k, l]) => `<option value="${k}" ${k === v.kind ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="field">Dia previsto<input class="input" name="planned_date" type="date" value="${v.planned_date}" required></label>
       <label class="field">Horário de publicação (opcional)<input class="input" name="planned_time" type="time" value="${esc(fmtTime(v.planned_time))}"></label>
-      <label class="field">Produto<input class="input" name="product_name" value="${esc(v.product_name || '')}"></label>
+      <label class="field">Produto<input class="input" name="product_name" list="prod-list" value="${esc(v.product_name || '')}"></label><datalist id="prod-list">${((S.ents && S.ents.products) || []).map((x) => `<option value="${esc(x.name)}">`).join('')}</datalist>
       <label class="field">Categoria<select class="input" name="category"><option value="">—</option>${IDEA_CATS.map((x) => `<option ${x === v.category ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
       ${castChecks(v.participants || [])}
       <label class="field">Descrição<textarea class="input" name="description">${esc(v.description || '')}</textarea></label>
@@ -642,8 +646,10 @@ function contentSheet(c, defaults = {}) {
       <label class="field">Legenda<textarea class="input" name="caption" style="min-height:70px">${esc(v.caption || '')}</textarea></label>
       <label class="field">CTA<input class="input" name="cta" value="${esc(v.cta || '')}"></label>
       <label class="field">Link do vídeo publicado<input class="input" name="video_url" value="${esc(v.video_url || '')}" inputmode="url" autocapitalize="none" placeholder="https://"></label>
+      ${CS.ext.contentExtras ? CS.ext.contentExtras(v) : ''}
       <div class="actions">
         <button class="btn" type="submit">Salvar</button>
+        ${CS.ext.contentButtons ? CS.ext.contentButtons(c) : ''}
         ${isNew ? '' : '<button class="btn soft" type="button" data-act="content-dup" data-id="' + c.id + '">Duplicar</button><button class="btn danger" type="button" data-act="content-delete" data-id="' + c.id + '">Excluir</button>'}
         <button class="btn ghost" type="button" data-act="close">Cancelar</button>
       </div>
@@ -683,7 +689,7 @@ document.addEventListener('click', async (e) => {
   if (!el) return;
   const act = el.dataset.act;
   if (act === 'overlay') { if (e.target === el) closeSheet(); return; }
-  const fn = actions[act];
+  const fn = actions[act] || CS.ext.actions[act];
   if (fn) { try { await fn(el, e); } catch (err) { toast(friendlyError(err), true); } }
 });
 
@@ -702,7 +708,7 @@ document.addEventListener('submit', async (e) => {
   const form = e.target.closest('form[data-form]');
   if (!form) return;
   e.preventDefault();
-  const handler = forms[form.dataset.form];
+  const handler = forms[form.dataset.form] || CS.ext.forms[form.dataset.form];
   if (!handler) return;
   const btn = form.querySelector('button[type=submit]');
   if (btn) btn.disabled = true;
@@ -889,8 +895,9 @@ const forms = {
       links: { tiktok: f.tiktok.value.trim(), instagram: f.instagram.value.trim(), other: f.other.value.trim() },
       updated_at: nowIso()
     };
+    const prevFollowers = S.profile.followers;
     const r = await dbSave(() => sb.from('profiles').update(patch).eq('user_id', S.user.id).select().single(), 'Perfil salvo');
-    if (r) { S.profile = r.data; render(); }
+    if (r) { S.profile = r.data; if (CS.ext.profileSaved) await CS.ext.profileSaved(r.data, prevFollowers); render(); }
   },
   goal: async (form) => {
     const f = form.elements, err = $('#goal-err');
@@ -956,6 +963,7 @@ const forms = {
     const existing = id ? findContent(id) : null;
     if (existing && existing.planned_date !== date) row.position = dayContents(date).length;
     if (!existing) row.position = dayContents(date).length;
+    if (CS.ext.contentRow) Object.assign(row, await CS.ext.contentRow(f, existing));
     const r = await dbSave(() => id ? sb.from('contents').update(row).eq('id', id).select().single()
       : sb.from('contents').insert(withUser({ ...row, idea_id: form.dataset.idea || null })).select().single(), 'Vídeo salvo');
     if (!r) return;
@@ -984,6 +992,10 @@ const forms = {
   }
 };
 
+Object.assign(CS, { S, sb, $, esc, pad, ymd, parseYmd, todayStr, addDays, longDate, mondayOf, fmtTime, WD, WDS, MONTHS, ICON, toast, friendlyError,
+  openSheet, closeSheet, confirmBox, dbSave, withUser, nowIso, nullIfEmpty, render, uploadImage, pickImage, removeFile, avatarHtml,
+  dayContents, findContent, KINDS, IDEA_CATS, isMissingTable, goalFor, dayProgress, contentSheet, hydrateUrls });
+
 /* ============ Início do app ============ */
 async function onSession(session) {
   S.user = session?.user || null;
@@ -997,11 +1009,12 @@ sb.auth.onAuthStateChange((event, session) => {
   if (event === 'SIGNED_OUT') { onSession(null); return; }
   if (event === 'SIGNED_IN' && (!S.user || S.user.id !== session?.user?.id)) { setTimeout(() => onSession(session), 0); }
 });
-(async () => {
+async function boot() {
   render();
   const { data } = await sb.auth.getSession();
   await onSession(data.session);
-})();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
