@@ -535,6 +535,7 @@ function checkDue() {
 setInterval(checkDue, 30000);
 
 /* ---------- menu Mais ---------- */
+const MICON = { 'm:products': 'bag', 'm:partnerships': 'gift', 'm:campaigns': 'mega', 'm:lives': 'live', 'm:finance': 'cherry', 'm:hooks': 'hook', 'm:comments': 'comment', 'm:targets': 'flower', 'm:times': 'clock', 'm:energy': 'cloud', 'm:reminders': 'bell', 'm:mediakit': 'polaroid', 'm:cover': 'frame', 'profile': 'cat' };
 const MORE = [
   ['m:products', 'Produtos', 'TikTok Shop'], ['m:partnerships', 'Parcerias', 'Marcas e lojas'], ['m:campaigns', 'Campanhas', 'Temu e outras'], ['m:lives', 'Lives', 'Roteiro e resultados'],
   ['m:finance', 'Financeiro', 'Ganhos e gastos'], ['m:hooks', 'Banco de ganchos', 'Biblioteca'], ['m:comments', 'Comentários', 'Dúvidas dos seguidores'], ['m:targets', 'Metas', 'Progresso e radar'],
@@ -542,7 +543,7 @@ const MORE = [
   ['m:cover', 'Cover Studio', 'Capas dos vídeos'], ['profile', 'Meu perfil', 'Dados e foto']
 ];
 ext.views.more = () => `<h1>Mais</h1><p class="muted small" style="margin-top:4px">Todas as suas ferramentas.</p>
-  <div class="tiles" style="margin-top:14px">${MORE.map(([v, l, d]) => `<button class="tile" data-act="nav" data-v="${v}"><b>${esc(l)}</b><span>${esc(d)}</span></button>`).join('')}</div>
+  <div class="tiles" style="margin-top:14px">${MORE.map(([v, l, d], n) => `<button class="tile t${n % 4}" data-act="nav" data-v="${v}"><i class="ti">${ICON[MICON[v]] || ICON.sparkle}</i><b>${esc(l)}</b><span>${esc(d)}</span></button>`).join('')}</div>
   <div class="section-title"><h2>Em breve</h2></div>
   <div class="card"><p class="small muted">Precisam de inteligência artificial e de um backend seguro para a chave: gerador de ganchos e roteiros, Minha Rotina Vira Conteúdo, Trend Radar, Video Doctor, reaproveitamento e análise de criadores. Chegam na próxima etapa.</p></div>`;
 
