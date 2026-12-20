@@ -535,15 +535,14 @@ function checkDue() {
 setInterval(checkDue, 30000);
 
 /* ---------- menu Mais ---------- */
-const MICON = { 'm:products': 'bag', 'm:partnerships': 'gift', 'm:campaigns': 'mega', 'm:lives': 'live', 'm:finance': 'cherry', 'm:hooks': 'hook', 'm:comments': 'comment', 'm:targets': 'flower', 'm:times': 'clock', 'm:energy': 'cloud', 'm:reminders': 'bell', 'm:mediakit': 'polaroid', 'm:cover': 'frame', 'profile': 'cat' };
 const MORE = [
-  ['m:products', 'Produtos', 'TikTok Shop'], ['m:partnerships', 'Parcerias', 'Marcas e lojas'], ['m:campaigns', 'Campanhas', 'Temu e outras'], ['m:lives', 'Lives', 'Roteiro e resultados'],
-  ['m:finance', 'Financeiro', 'Ganhos e gastos'], ['m:hooks', 'Banco de ganchos', 'Biblioteca'], ['m:comments', 'Comentários', 'Dúvidas dos seguidores'], ['m:targets', 'Metas', 'Progresso e radar'],
-  ['m:times', 'Melhores horários', 'Pelos seus dados'], ['m:energy', 'Energia e rotina', 'Dia leve ou cheio'], ['m:reminders', 'Lembretes', 'Gravar, publicar…'], ['m:mediakit', 'Media kit', 'PDF para marcas'],
-  ['m:cover', 'Cover Studio', 'Capas dos vídeos'], ['profile', 'Meu perfil', 'Dados e foto']
+  ['m:products', 'Produtos', 'TikTok Shop', 'products'], ['m:partnerships', 'Parcerias', 'Marcas e lojas', 'partner'], ['m:campaigns', 'Campanhas', 'Temu e outras', 'campaign'], ['m:lives', 'Lives', 'Roteiro e resultados', 'live'],
+  ['m:finance', 'Financeiro', 'Ganhos e gastos', 'money'], ['m:hooks', 'Banco de ganchos', 'Biblioteca', 'hook'], ['m:comments', 'Comentários', 'Dúvidas dos seguidores', 'comment'], ['m:targets', 'Metas', 'Progresso e radar', 'target'],
+  ['m:times', 'Melhores horários', 'Pelos seus dados', 'clock'], ['m:energy', 'Energia e rotina', 'Dia leve ou cheio', 'energy'], ['m:reminders', 'Lembretes', 'Gravar, publicar…', 'bell'], ['m:mediakit', 'Media kit', 'PDF para marcas', 'mediakit'],
+  ['m:cover', 'Cover Studio', 'Capas dos vídeos', 'cover'], ['profile', 'Meu perfil', 'Dados e foto', 'user']
 ];
-ext.views.more = () => `<h1>Mais</h1><p class="muted small" style="margin-top:4px">Todas as suas ferramentas.</p>
-  <div class="tiles" style="margin-top:14px">${MORE.map(([v, l, d], n) => `<button class="tile t${n % 4}" data-act="nav" data-v="${v}"><i class="ti">${ICON[MICON[v]] || ICON.sparkle}</i><b>${esc(l)}</b><span>${esc(d)}</span></button>`).join('')}</div>
+ext.views.more = () => `<div class="kicker">Seu ateliê</div><h1>Mais</h1><div class="hand">todas as suas ferramentas</div>
+  <div class="tiles" style="margin-top:16px">${[0, 1].map((c) => `<div class="tcol">${MORE.map((x, i) => [x, i]).filter(([, i]) => i % 2 === c).map(([[v, l, d, ic], i]) => `<button class="tile t${i % 5} ${Math.floor(i / 2) % 2 ? 'tall' : ''}" data-act="nav" data-v="${v}"><i class="ti">${ICON[ic]}</i><b>${esc(l)}</b><span>${esc(d)}</span></button>`).join('')}</div>`).join('')}</div>
   <div class="section-title"><h2>Em breve</h2></div>
   <div class="card"><p class="small muted">Precisam de inteligência artificial e de um backend seguro para a chave: gerador de ganchos e roteiros, Minha Rotina Vira Conteúdo, Trend Radar, Video Doctor, reaproveitamento e análise de criadores. Chegam na próxima etapa.</p></div>`;
 

@@ -27,37 +27,34 @@ const KINDS = { organico: 'Orgânico', shop: 'TikTok Shop', outra: 'Outra campan
 const IDEA_CATS = ['TikTok Shop', 'Lifestyle', 'Beleza', 'Moda', 'Pets', 'Veterinária', 'Humor', 'Vlog', 'Storytelling', 'Parcerias', 'Tendências', 'Outros'];
 
 const ICON = {
-  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11 12 4.5l7.5 6.5v8a1 1 0 0 1-1 1h-4v-5.5h-5V20h-4a1 1 0 0 1-1-1z"/><path d="M12 11.6c-.8-.8-2-.2-1.9.8.1.9 1.2 1.4 1.9 2 .7-.6 1.8-1.1 1.9-2 .1-1-1.1-1.6-1.9-.8z"/></svg>',
-  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="4"/><path d="M8.5 3.5v3.5M15.5 3.5v3.5M4 10h16"/><path d="M12 17.4c-1.6-1.2-2.8-2.1-2.8-3.3 0-.9.7-1.5 1.5-1.5.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7.8 0 1.5.6 1.5 1.5 0 1.2-1.2 2.1-2.8 3.3z"/></svg>',
-  idea: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.7 4.3 4.3 1.7-4.3 1.7L12 15.5l-1.7-4.3L6 9.5l4.3-1.7z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/><path d="M6 16l.5 1.2 1.2.5-1.2.5L6 19.4l-.5-1.2-1.2-.5 1.2-.5z"/></svg>',
-  cast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12.5c-2.6 0-5 2.4-5 4.6 0 1.6 1.3 2.4 2.7 2.4.9 0 1.5-.4 2.3-.4s1.4.4 2.3.4c1.4 0 2.7-.8 2.7-2.4 0-2.2-2.4-4.6-5-4.6z"/><ellipse cx="6.2" cy="10" rx="1.5" ry="2"/><ellipse cx="10" cy="6.7" rx="1.5" ry="2"/><ellipse cx="14" cy="6.7" rx="1.5" ry="2"/><ellipse cx="17.8" cy="10" rx="1.5" ry="2"/></svg>',
-  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg>',
-  cat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5V4.8l3.6 2.4a8 8 0 0 1 6.8 0L19 4.8v4.7c.6 1 1 2.2 1 3.4 0 4-3.6 6.6-8 6.6s-8-2.6-8-6.6c0-1.2.4-2.4 1-3.4z"/><path d="M9.2 12.2v.5M14.8 12.2v.5"/><path d="M10.8 15.2c.4.5 1 .7 1.2.7s.8-.2 1.2-.7"/></svg>',
-  bow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12.2C9.5 9.2 6 7.2 4.4 8.6c-1.4 1.3-.9 5 .4 6.8 1.3 1.6 4.5 1 7.2-3.2z"/><path d="M12 12.2c2.5-3 6-5 7.6-3.6 1.4 1.3.9 5-.4 6.8-1.3 1.6-4.5 1-7.2-3.2z"/><circle cx="12" cy="12.2" r="1.6"/><path d="M11 13.8 9.2 19.5M13 13.8l1.8 5.7"/></svg>',
-  sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.7 4.3 4.3 1.7-4.3 1.7L12 15.5l-1.7-4.3L6 9.5l4.3-1.7z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
-  cherry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="16.5" r="3.5"/><circle cx="17.5" cy="17" r="3.5"/><path d="M7 13C7.5 8 10 5 14 4M17.5 13.5C17 9 15 6 14 4"/><path d="M14 4c2.5-.8 4.5-.2 6 1.2-2.3 1.2-4.3 1.1-6-1.2z"/></svg>',
-  flower: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0 12 12)" d="M12 9.6C10.6 8 10.4 5 12 3.6c1.6 1.4 1.4 4.4 0 6z"/><path transform="rotate(72 12 12)" d="M12 9.6C10.6 8 10.4 5 12 3.6c1.6 1.4 1.4 4.4 0 6z"/><path transform="rotate(144 12 12)" d="M12 9.6C10.6 8 10.4 5 12 3.6c1.6 1.4 1.4 4.4 0 6z"/><path transform="rotate(216 12 12)" d="M12 9.6C10.6 8 10.4 5 12 3.6c1.6 1.4 1.4 4.4 0 6z"/><path transform="rotate(288 12 12)" d="M12 9.6C10.6 8 10.4 5 12 3.6c1.6 1.4 1.4 4.4 0 6z"/><circle cx="12" cy="12" r="2"/></svg>',
-  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-5-3.6-8-6.2-8-9.8C4 7.7 5.9 6 8.1 6c1.5 0 2.9.8 3.9 2.2C13 6.8 14.4 6 15.9 6 18.1 6 20 7.7 20 10.2c0 3.6-3 6.2-8 9.8z"/></svg>',
-  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4 4 0 0 1-.6-7.95 5.5 5.5 0 0 1 10.6 1.2A3.4 3.4 0 0 1 17 18.5z"/></svg>',
-  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l-1 11h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/><path d="M12 11.8l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/></svg>',
-  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10.5" rx="2.5"/><path d="M3.5 9.5h17V7h-17zM12 7v13"/><path d="M12 7C10 4 6.5 4.5 7 6.4c.3 1 2.5.6 5 .6zM12 7c2-3 5.5-2.5 5-.6-.3 1-2.5.6-5 .6z"/></svg>',
-  mega: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5v3a1 1 0 0 0 1 1h2.5l7 4V5.5l-7 4H5a1 1 0 0 0-1 1z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5M7.8 14.5l1 4.5H11l-.8-3.7"/></svg>',
-  live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="13" height="11" rx="3.5"/><path d="M16.5 10.5l4-2.3v7.6l-4-2.3"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>',
-  hook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 15 9"/><path d="M16 4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M19 13l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/></svg>',
-  comment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4 3.5V16.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M12 14.2c-2-1.4-3-2.3-3-3.4 0-.8.6-1.4 1.4-1.4.6 0 1.2.3 1.6.9.4-.6 1-.9 1.6-.9.8 0 1.4.6 1.4 1.4 0 1.1-1 2-3 3.4z"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-4.5a2 2 0 0 1 4 0V20"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3.5"/><path d="M8.5 3.5v3.5M15.5 3.5v3.5M4 10h16"/><path d="M12 12.4l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" stroke-width="1.2"/></svg>',
+  idea: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5h6M10 20h4"/><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.7.9.7 1.5V16h5v-1c0-.6.2-1.1.7-1.5A5.5 5.5 0 0 0 12 3.5z"/><path d="M20 2.5v2.6M18.7 3.8h2.6" stroke-width="1.3"/></svg>',
+  cast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-2.6 0-4.5-1.4-4.5-3.2 0-2 2.2-3.8 4.5-3.8s4.5 1.8 4.5 3.8c0 1.8-1.9 3.2-4.5 3.2z"/><circle cx="6.3" cy="10.3" r="1.7"/><circle cx="10" cy="6.6" r="1.7"/><circle cx="14" cy="6.6" r="1.7"/><circle cx="17.7" cy="10.3" r="1.7"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/><path d="M19 3.2v3M17.5 4.7h3" stroke-width="1.3"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="6" height="6" rx="2"/><rect x="13.5" y="4.5" width="6" height="6" rx="2"/><rect x="4.5" y="13.5" width="6" height="6" rx="2"/><path d="M16.5 13.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg>',
+  products: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1 11.5a1 1 0 0 1-1 .9H7.5a1 1 0 0 1-1-.9z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/><path d="M12 12.2s-2-1.2-2-2.6a1.1 1.1 0 0 1 2-.6 1.1 1.1 0 0 1 2 .6c0 1.4-2 2.6-2 2.6z" stroke-width="1.2" transform="translate(0 2.6)"/></svg>',
+  partner: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="3"/><path d="M4.2 8.2L12 13.6l7.8-5.4"/></svg>',
+  campaign: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5v3a1 1 0 0 0 1 1h2.5l6.5 4V5.5l-6.5 4H5a1 1 0 0 0-1 1z"/><path d="M17.5 9.5a3.5 3.5 0 0 1 0 5M19.5 7.5a6.5 6.5 0 0 1 0 9"/></svg>',
+  live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.8 4.8a10.2 10.2 0 0 0 0 14.4M19.2 4.8a10.2 10.2 0 0 1 0 14.4"/></svg>',
+  money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.3c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.9s1 1.6 2.5 2 2.5.8 2.5 1.9-1 1.9-2.5 1.9c-1.1 0-2-.4-2.5-1.2M12 6.5v1.6M12 15.9v1.6"/></svg>',
+  hook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 8.5C7 9 5.5 10.8 5.5 13.5V17H10v-4.5H7.3M18.5 8.5C16 9 14.5 10.8 14.5 13.5V17H19v-4.5h-2.7"/></svg>',
+  comment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5h13A1.5 1.5 0 0 1 20 6v9a1.5 1.5 0 0 1-1.5 1.5H11L7 20v-3.5H5.5A1.5 1.5 0 0 1 4 15V6a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M12 13s-2.6-1.5-2.6-3.3a1.4 1.4 0 0 1 2.6-.7 1.4 1.4 0 0 1 2.6.7C14.6 11.5 12 13 12 13z" stroke-width="1.2"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',
-  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>',
-  polaroid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><rect x="7.5" y="6" width="9" height="8" rx="1.2"/><path d="M8 17.5h5"/></svg>',
-  frame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.5-4.5 3.5 3.5 2.5-2.5 5 4.5"/></svg>',
-  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+  energy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.5 1.5M16.5 16.5L18 18M18 6l-1.5 1.5M7.5 16.5L6 18"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5v-5a5.5 5.5 0 0 1 11 0v5l1.5 1.5H5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  mediakit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h3.5M14.5 13h2.5"/></svg>',
+  cover: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4.5 16l4.5-4.5 4 4 2.5-2.5 4 4"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.7L19.5 10.5l-5.7 1.8L12 18l-1.8-5.7L4.5 10.5l5.7-1.8z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>',
   right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>',
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5l6-6 6 6"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>',
-  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.4"/><circle cx="16.5" cy="8" r="2.4"/><circle cx="8" cy="16.5" r="2.4"/><circle cx="16.5" cy="16.5" r="2.4"/></svg>',
-  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   starf: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5 6.9 19.2l1-5.7-4.1-4 5.7-.8z"/></svg>',
-  staro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5 6.9 19.2l1-5.7-4.1-4 5.7-.8z"/></svg>'
+  staro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5 6.9 19.2l1-5.7-4.1-4 5.7-.8z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
 
 /* ============ Estado ============ */
@@ -214,7 +211,7 @@ function periodPublished(fromStr, toStr) {
 }
 function motive(pct, active) {
   if (!active) return 'Hoje é dia de descanso na sua meta. Se der vontade, o que você criar é bônus.';
-  if (pct >= 100) return 'Meta do dia concluída. Que lindo ritmo ♡';
+  if (pct >= 100) return 'Meta do dia concluída. Que lindo ritmo ✨';
   if (pct > 0) return 'Você já começou. Siga no seu ritmo.';
   return 'Um vídeo de cada vez já é consistência.';
 }
@@ -257,6 +254,7 @@ function renderAuth() {
   const signup = S.authMode === 'up';
   app.innerHTML = `
     <div class="auth-wrap center">
+      <div class="kicker">Edição Nº 1 · só sua</div>
       <img class="logo" src="icon-192.png" alt="">
       <h1>Creator Studio</h1>
       <p class="muted" style="margin-top:6px">Seu painel pessoal de criação de conteúdo</p>
@@ -305,12 +303,12 @@ function viewHome() {
   const late = S.contents.filter((c) => c.planned_date < today && !c.published_at);
   const lateLast = late.length ? late[late.length - 1].planned_date : null;
   return `
-    <div class="topbar">
-      <div class="avatar-wrap">${avatarHtml(S.profile?.avatar_path, name)}<span class="pin">${ICON.bow}</span></div>
-      <div class="grow"><h1>Oi, ${esc(name)}</h1><div class="muted small">${esc(longDate(today))}</div></div>
+    <div class="masthead">
+      <div class="grow"><div class="kicker">Creator Studio · ${MONTHS[parseYmd(today).getMonth()]} ${parseYmd(today).getFullYear()}</div><h1>Oi, ${esc(name)}</h1><div class="hand">${esc(longDate(today))}</div></div>
+      ${avatarHtml(S.profile?.avatar_path, name, 'arch')}
     </div>
 
-    <div class="card goal"><span class="tape"></span>
+    <div class="card">
       <div class="row between"><h2>Meta de hoje</h2>
         <button class="btn soft sm" data-act="edit-goal">Ajustar</button></div>
       <div class="muted small" style="margin:4px 0 12px">${p.g.total} vídeos${p.g.active ? '' : ' · dia de descanso'}</div>
