@@ -1,6 +1,6 @@
 // Service worker: deixa o app abrir rápido e funcionar como PWA.
 // Os DADOS ficam sempre no banco (Supabase); aqui só guardamos os arquivos do app.
-const CACHE = 'creator-studio-v4';
+const CACHE = 'creator-studio-v5';
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'modules.js', 'extras.js', 'cover.js', 'ai.js', 'config.js', 'manifest.webmanifest',
   'supabase.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'

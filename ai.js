@@ -54,7 +54,7 @@ async function callAI(task, input, ping) {
   } catch (_) { const e = new Error('Sem conexão com a internet. A IA precisa de internet para funcionar.'); e.code = 'offline'; throw e; }
   if (r.status === 404) { const e = new Error('A IA ainda não foi ligada no servidor. O resto do app funciona normalmente.'); e.code = 'missing'; throw e; }
   let body = null; try { body = await r.json(); } catch (_) { /* vazio */ }
-  if (!r.ok) { const e = new Error((body && body.message) || 'A IA não respondeu agora. Tente de novo.'); e.code = (body && body.error) || 'http'; throw e; }
+  if (!r.ok) { const e = new Error(((body && body.message) || 'A IA não respondeu agora. Tente de novo.') + (body && body.detail ? ` (${body.detail})` : '')); e.code = (body && body.error) || 'http'; throw e; }
   if (ping) return body;
   if (body.usage) { A.used = body.usage.used; A.limit = body.usage.limit; }
   A.ping = { state: 'on', at: Date.now() };
